@@ -3,12 +3,13 @@ var params = new URLSearchParams(window.location.search);
 
 // Funkcja przejścia do strony głównej (home.html) lub generatora jeśli brak danych
 function toHome() {
+    sessionStorage.setItem('mobywatel_logged_in', 'true');
     // Jeśli brak danych (np. pierwsze uruchomienie PWA na iPhonie) → idź do generatora
     const hasData = !!localStorage.getItem('mobywatel_card_data');
     if (hasData) {
         location.href = 'home.html' + (params.toString() ? '?' + params.toString() : '');
     } else {
-        location.href = 'index.html';
+        location.href = 'index.html?setup=1';
     }
 }
 
@@ -51,62 +52,3 @@ if (eye && input) {
         }
     });
 }
-
-// Logika Face ID
-let faceIdTimeout = null;
-
-function startFaceID() {
-    const modal = document.getElementById('faceIdModal');
-    const pulse = document.getElementById('faceIdPulse');
-    const icon = document.getElementById('faceIdIcon');
-    const check = document.getElementById('faceIdCheck');
-    const subtitle = document.getElementById('faceIdSubtitle');
-
-    if (!modal) {
-        toHome();
-        return;
-    }
-
-    modal.classList.add('active');
-    pulse.style.display = 'block';
-    icon.style.display = 'block';
-    check.style.display = 'none';
-    subtitle.textContent = "Skanowanie twarzy...";
-
-    if (faceIdTimeout) clearTimeout(faceIdTimeout);
-
-    // Symulacja skanowania Face ID trwająca ~1 sekundę
-    faceIdTimeout = setTimeout(() => {
-        pulse.style.display = 'none';
-        icon.style.display = 'none';
-        check.style.display = 'block';
-        subtitle.textContent = "Zweryfikowano pomyślnie";
-
-        if (navigator.vibrate) {
-            try { navigator.vibrate([40, 60, 40]); } catch(e) {}
-        }
-
-        setTimeout(() => {
-            toHome();
-        }, 500);
-    }, 1100);
-}
-
-function cancelFaceID() {
-    const modal = document.getElementById('faceIdModal');
-    if (modal) modal.classList.remove('active');
-    if (faceIdTimeout) clearTimeout(faceIdTimeout);
-}
-
-// Automatyczne uruchomienie Face ID na urządzeniach Apple / mobile
-window.addEventListener('DOMContentLoaded', () => {
-    const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
-
-    // Uruchom Face ID automatycznie na telefonie
-    if (isIos || isStandalone || window.innerWidth <= 600) {
-        setTimeout(() => {
-            startFaceID();
-        }, 400);
-    }
-});

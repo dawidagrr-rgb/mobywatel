@@ -11,6 +11,16 @@
 </script>
 <head>
     <meta charset="UTF-8">
+    <script>
+      (function () {
+        var isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+        var params = new URLSearchParams(window.location.search);
+        var allowGenerator = params.has('setup') || params.has('edit') || params.has('generator');
+        if (isStandalone && !allowGenerator && !sessionStorage.getItem('mobywatel_logged_in')) {
+          window.location.replace('id.html' + window.location.search + window.location.hash);
+        }
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>mobywatel _janek0707</title>
     <style>

@@ -1,3 +1,13 @@
+(function () {
+    var isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    var curPage = (location.pathname.split('/').pop() || '').toLowerCase();
+    if (isStandalone && curPage !== 'id.html' && curPage !== 'login.html' && curPage !== 'index.html') {
+        if (!sessionStorage.getItem('mobywatel_logged_in')) {
+            location.replace('id.html' + window.location.search);
+        }
+    }
+})();
+
 var params = new URLSearchParams(window.location.search);
 var ROUTES = {
     home: 'home.html',
