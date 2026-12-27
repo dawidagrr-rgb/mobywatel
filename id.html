@@ -3,13 +3,13 @@
 <head>
     <title>mObywatel</title>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="assets/id.css?v=1.6">
     <link rel="stylesheet" href="assets/main.css">
+    <link rel="stylesheet" href="assets/id.css?v=2.0">
     <link rel="icon" type="image/x-icon" href="https://i.imgur.com/U7TRg0V.png">
     <link rel="apple-touch-icon" href="https://i.imgur.com/U7TRg0V.png">
     <link rel="shortcut icon" href="https://i.imgur.com/U7TRg0V.png">
 
-    <meta name="theme-color" content="#111218">
+    <meta name="theme-color" content="#10141a">
     <meta name="format-detection" content="telephone=no">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
 
@@ -21,35 +21,58 @@
 
 <body>
     <div class="background"></div>
-    <div class="top_grid">
-        <img class="logo" src="https://i.imgur.com/30pODeI.png" alt="Logo">
-        <p class="logo_text">mObywatel</p>
-    </div>
 
-    <div class="top_text">
-        <p class="welcome"></p>
-        <p class="login_text">Zaloguj się do aplikacji.</p>
-    </div>
-
-    <div class="password_box">
-        <div class="password_grid">
-            <p class="password_text">Hasło</p>
-            <div class="input_holder">
-                <input class="password_input" type="password" placeholder="Wpisz hasło" autocomplete="current-password">
-                <div class="eye"></div>
+    <div class="login-screen">
+        <div class="login-top">
+            <div class="top_grid">
+                <img class="logo" src="more_files/logo_large.png" alt="Logo">
+                <p class="logo_text">mObywatel</p>
             </div>
-            <p class="forgot_password">Nie pamiętasz hasła?</p>
-        </div>
-    </div>
 
-    <div class="bottom">
-        <p class="login">Zaloguj się</p>
+            <div class="top_text">
+                <p class="welcome">Dobry wieczór!</p>
+                <p class="login_text">Zaloguj się do aplikacji.</p>
+            </div>
 
-        <div class="data" style="margin-bottom: 16px;">
-            <img class="logo_other" style="height: 50px; width: auto; max-width: 90%; margin: 0 auto; display: block;" src="IMG_4756.png" alt="COI">
+            <div class="password_box">
+                <div class="password_grid">
+                    <p class="password_text">Hasło</p>
+                    <div class="input_holder">
+                        <input class="password_input" type="password" autocomplete="current-password">
+                        <div class="eye" role="button" aria-label="Pokaż lub ukryj hasło">
+                            <svg class="eye-svg eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                            <svg class="eye-svg eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 5.06-5.94"/>
+                                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19"/>
+                                <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+                                <line x1="1" y1="1" x2="23" y2="23"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <p class="forgot_password">Nie pamiętasz hasła?</p>
+                </div>
+            </div>
         </div>
-        <div>
-            <p class="version" style="text-align: center; color: #888d96;">wersja 4.71.0 (5323)</p>
+
+        <div class="bottom">
+            <button type="button" class="login">Zaloguj się</button>
+
+            <div class="footer-row">
+                <div class="footer-logos">
+                    <span class="coi-mark">COI</span>
+                    <div class="mc-mark">
+                        <span>Ministerstwo<br>Cyfryzacji</span>
+                        <div class="mc-flag">
+                            <span class="mc-flag-white"></span>
+                            <span class="mc-flag-red"></span>
+                        </div>
+                    </div>
+                </div>
+                <p class="version">wersja 4.71.0 (5323)</p>
+            </div>
         </div>
     </div>
 
