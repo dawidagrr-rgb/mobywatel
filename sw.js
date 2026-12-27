@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v8-' + Date.now();
+const CACHE_VERSION = 'v9-' + Date.now();
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k)))));
