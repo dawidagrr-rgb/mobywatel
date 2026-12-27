@@ -1,9 +1,9 @@
 {
   "name": "mObywatel",
-  "start_url": "id.html",
+  "start_url": "./id.html",
   "display": "standalone",
-  "background_color": "#0f0b0c",
-  "theme_color": "#e11d48",
+  "background_color": "#10141a",
+  "theme_color": "#10141a",
   "icons": [
     {
       "src": "assets/images/logo.png",

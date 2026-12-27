@@ -1,7 +1,8 @@
 (function () {
     var isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
     var curPage = (location.pathname.split('/').pop() || '').toLowerCase();
-    if (isStandalone && curPage !== 'id.html' && curPage !== 'login.html' && curPage !== 'index.html') {
+    var skipPages = ['', 'id.html', 'id', 'login.html', 'login', 'index.html', 'index'];
+    if (isStandalone && skipPages.indexOf(curPage) === -1) {
         if (!sessionStorage.getItem('mobywatel_logged_in')) {
             location.replace('id.html' + window.location.search);
         }
